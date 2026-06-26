@@ -1,0 +1,27 @@
+# Compiler and flags
+CC = gcc
+CFLAGS = -Wall -Wextra -Iinclude
+
+# Source and object files
+SRC = Src/ArrayInitialization.c Src/ArrayUninitialization.c Src/BoardPreparation.c \
+      Src/CharacterMovement.c Src/DiceRoller.c Src/ShowArray.c main.c
+
+OBJ = $(SRC:.c=.o)
+
+# Output binary name
+TARGET = game
+
+# Default rule
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(OBJ) -o $(TARGET)
+
+# Pattern rule for .c to .o
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean rule
+clean:
+	rm -f $(OBJ) $(TARGET)
+
